@@ -7,20 +7,129 @@
             background-color: #f0f8ff;
             font-family: Arial, sans-serif;
             text-align: center;
-            padding-top: 50px;
+            padding-top: 30px;
         }
         h1 {
             color: #2c3e50;
         }
-        p {
-            color: #34495e;
-            font-size: 18px;
+        .chat-box {
+            max-width: 450px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .chat-area {
+            height: 250px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            text-align: left;
+            overflow-y: auto;
+        }
+        .pesan {
+            margin: 8px 0;
+            padding: 8px 12px;
+            border-radius: 15px;
+            max-width: 80%;
+        }
+        .ai {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        .kamu {
+            background: #e8f5e9;
+            color: #2e7d32;
+            margin-left: auto;
+        }
+        input {
+            width: 70%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #2196f3;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #1976d2;
         }
     </style>
 </head>
 <body>
-    <h1>Halo! Selamat Datang di Web Saya 😊</h1>
-    <p>Ini web pertama saya pakai AI! 🤖✨</p>
+    <h1>🤖 Teman Belajar Arsen</h1>
+    <p>Tanya apa saja, aku bantu sebisa mungkin!</p>
+
+    <div class="chat-box">
+        <div class="chat-area" id="chatArea">
+            <div class="pesan ai">👋 Halo! Aku teman belajar kamu. Tanya saja apa yang kamu butuhkan!</div>
+        </div>
+        <input type="text" id="pertanyaan" placeholder="Ketik pertanyaanmu di sini...">
+        <button onclick="kirimPesan()">Kirim</button>
+    </div>
+
+    <script>
+        function kirimPesan() {
+            var input = document.getElementById("pertanyaan");
+            var teks = input.value;
+            var chatArea = document.getElementById("chatArea");
+
+            if (teks == "") return;
+
+            // Tampilkan pesan kamu
+            chatArea.innerHTML += `<div class="pesan kamu">${teks}</div>`;
+            input.value = "";
+
+            // Jawaban AI sederhana
+            var jawaban = "";
+            var tanya = teks.toLowerCase();
+
+            if (tanya.includes("halo") || tanya.includes("hai")) {
+                jawaban = "👋 Hai! Ada yang bisa aku bantu?";
+            }
+            else if (tanya.includes("siapa kamu")) {
+                jawaban = "🤖 Aku teman belajar buatan Arsen! Aku siap bantu cari jawaban tugasmu 😊";
+            }
+            else if (tanya.includes("terima kasih") || tanya.includes("makasih")) {
+                jawaban = "Sama-sama! Semangat belajarnya ya! 💪😊";
+            }
+            else if (tanya.includes("tugas")) {
+                jawaban = "📚 Tentu! Ceritakan soal tugasnya, nanti kita cari jawabannya bersama-sama ya!";
+            }
+            else if (tanya.includes("siang") || tanya.includes("pagi") || tanya.includes("sore") || tanya.includes("malam")) {
+                jawaban = "Semoga harimu menyenangkan! ✨";
+            }
+            else if (tanya.includes("belajar")) {
+                jawaban = "💪 Semangat belajar ya! Jangan menyerah, kamu pasti bisa!";
+            }
+            else {
+                jawaban = "🤔 Hmm, pertanyaan bagus! Aku belum tahu jawabannya, tapi coba tanya ke Dola ya, dia lebih pintar 😄✨";
+            }
+
+            // Tampilkan jawaban
+            setTimeout(function() {
+                chatArea.innerHTML += `<div class="pesan ai">${jawaban}</div>`;
+                chatArea.scrollTop = chatArea.scrollHeight;
+            }, 500);
+        }
+
+        // Bisa kirim pakai tombol Enter
+        document.getElementById("pertanyaan").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                kirimPesan();
+            }
+        });
+    </script>
 </body>
 </html>
+
 
