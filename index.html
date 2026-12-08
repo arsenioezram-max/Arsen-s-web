@@ -85,11 +85,9 @@
 
             if (teks == "") return;
 
-            // Tampilkan pesan kamu
             chatArea.innerHTML += `<div class="pesan kamu">${teks}</div>`;
             input.value = "";
 
-            // Jawaban AI sederhana
             var jawaban = "";
             var tanya = teks.toLowerCase();
 
@@ -105,24 +103,46 @@
             else if (tanya.includes("tugas")) {
                 jawaban = "📚 Tentu! Ceritakan soal tugasnya, nanti kita cari jawabannya bersama-sama ya!";
             }
-            else if (tanya.includes("siang") || tanya.includes("pagi") || tanya.includes("sore") || tanya.includes("malam")) {
-                jawaban = "Semoga harimu menyenangkan! ✨";
+            else if (tanya.includes("pagi")) {
+                jawaban = "🌄 Selamat pagi! Semangat sekolahnya ya!";
+            }
+            else if (tanya.includes("siang")) {
+                jawaban = "☀️ Selamat siang! Jangan lupa makan siang!";
+            }
+            else if (tanya.includes("sore")) {
+                jawaban = "🌇 Selamat sore! Semoga harimu menyenangkan!";
+            }
+            else if (tanya.includes("malam")) {
+                jawaban = "🌙 Selamat malam! Istirahat yang cukup ya!";
             }
             else if (tanya.includes("belajar")) {
                 jawaban = "💪 Semangat belajar ya! Jangan menyerah, kamu pasti bisa!";
+            }
+            else if (tanya.includes("sekolah")) {
+                jawaban = "🏫 Sekolah itu penting! Banyak hal seru yang bisa dipelajari!";
+            }
+            else if (tanya.includes("nama kamu")) {
+                jawaban = "🤖 Namaku Teman Belajar! Aku dibuat oleh Arsen!";
+            }
+            else if (tanya.includes("kabar")) {
+                jawaban = "😁 Kabarku baik! Bagaimana denganmu?";
+            }
+            else if (tanya.includes("bisa")) {
+                jawaban = "👍 Tentu bisa! Ceritakan saja apa yang kamu butuhkan!";
+            }
+            else if (tanya.includes("senang")) {
+                jawaban = "🥰 Aku juga senang bisa ngobrol denganmu!";
             }
             else {
                 jawaban = "🤔 Hmm, pertanyaan bagus! Aku belum tahu jawabannya, tapi coba tanya ke Dola ya, dia lebih pintar 😄✨";
             }
 
-            // Tampilkan jawaban
             setTimeout(function() {
                 chatArea.innerHTML += `<div class="pesan ai">${jawaban}</div>`;
                 chatArea.scrollTop = chatArea.scrollHeight;
             }, 500);
         }
 
-        // Bisa kirim pakai tombol Enter
         document.getElementById("pertanyaan").addEventListener("keypress", function(event) {
             if (event.key === "Enter") {
                 kirimPesan();
@@ -131,5 +151,3 @@
     </script>
 </body>
 </html>
-
-
